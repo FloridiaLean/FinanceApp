@@ -6,11 +6,36 @@ Inicio | Finanzas Personales
 
 {% block content %}
 
-    <h2>Bienvenido a tu gestor financiero</h2>
-
-    <p>
-        Administrá tus cuentas, ingresos y gastos
-        desde un solo lugar.
-    </p>
+    <div class="welcome-section">
+        <h1>Bienvenido a FinanceApp</h1>
+        <p>Resumen general de tus finanzas personales.</p>
+    </div>
+    
+    <div class="cards-container">
+        
+        <div class="card">
+            <h3>Saldo total en ARS</h3>
+            <h2>$ 0,00</h2>
+        </div>
+        
+        <div class="card">
+            <h3>Saldo total en USD</h3>
+            <h2>USD 0,00</h2>
+        </div>
+    </div>
+    
+    <br>
+    
+    <h3>Mis cuentas</h3>
+    
+    <br>
+    
+    {% for cuenta in cuentas %}
+        <div class="cuenta">
+            <h4>{{ cuenta.nombre }}</h4>
+            <p>Moneda: {{ cuenta.moneda }}</p>
+            <p>Saldo inicial: {{ cuenta.saldo_inicial }}</p>
+        </div>
+    {% endfor %}
 
 {% endblock %}

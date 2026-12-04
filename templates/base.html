@@ -3,22 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    
     <title>{% block title %}Finanzas Personales{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
-
-    <header>
-        <h1>Finanzas Personales</h1>
-        <nav>
-            <a href="/">Inicio</a>
-        </nav>
-    </header>
-
-    <main>
-        {% block content %}
-        {% endblock %}
-    </main>
-
+    <div class="app-container">
+        
+        <aside class="sidebar">
+        
+            <div class="logo">
+                <h2>Finance<span>App</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <p class="nav-title">MENÚ PRINCIPAL</p>
+                <a href="/" class="nav-link">Inicio</a>
+                <a href="/cuentas" class="nav-link">Cuentas</a>
+                <a href="/operaciones" class="nav-link">Operaciones</a>
+                <a href="/categorias" class="nav-link">Categorías</a>
+                <a href="/estadisticas" class="nav-link">Estadísticas</a>
+            </nav>
+            
+            <div class="sidebar-bottom">
+                <a href="/configuracion" class="nav-link">Configuración</a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            
+            <header class="topbar">
+                <h3>Gestor financiero</h3>
+            </header>
+            
+            <section class="page-content">
+                {% block content %}
+                {% endblock %}
+            </section>
+        </main>
+    </div>
 </body>
 </html>
