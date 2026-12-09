@@ -1,6 +1,6 @@
 # 📊 Gestor de Finanzas Personales
 
-Aplicación personal desarrollada en Python para registrar ingresos, gastos, transferencias y conversiones entre pesos argentinos y dólares en difentes tipos de cuentas ya sean orientadas a ahorros o gastos regulares.
+Aplicación personal desarrollada en Python para registrar y administrar ingresos, gastos, transferencias y conversiones entre pesos argentinos y dólares mediante diferentes tipos de cuentas ya sean orientadas a ahorros o gastos regulares.
 
 Este proyecto nace de una necesidad real: reemplazar un sistema de seguimiento financiero realizado inicialmente en Excel para migrar a una aplicación más escalable, organizada y adaptable a las necesidades del usuario.
 
@@ -14,19 +14,18 @@ El foco del proyecto no es únicamente el resultado final, sino también el apre
 - Modularización y Arquitectura Escalable: Diseño pensado desde el día uno para migrar de consola a Flask sin romper el núcleo del negocio.
 - Separación de Responsabilidades (SoC): Desacoplamiento total entre la lógica financiera, el almacenamiento de datos (SQL) y la interfaz de usuario.
 - Persistencia y Modelado de Datos: Transición de estructuras en memoria hacia una base de datos relacional robusta.
+- Desarrollo web con Flask: construcción de una interfaz web conectada con la lógica del backend.
 - Control de Versiones Profesional: Uso estratégico de Git con flujo de trabajo basado en ramas (Feature Branch Workflow).
 
 ---
 
 ## 🎯 Objetivo
 
-Desarrollar una plataforma web para la gestión de gastos personales y poder generar información útil a partir de ellas.
+Desarrollar una plataforma web para la gestión de finanzas personales que permita registrar movimientos financieros y generar información útil a partir de ellas.
 
-El proyecto tiene como objetivo principal no solo construir la herramienta, sino aplicar de punta a punta las mejores prácticas de ingeniería de software, dominando la separación de responsabilidades, la persistencia relacional y la transición de lógica de consola a un entorno web real.
+La aplicación busca ofrecer una visión completa de los movimientos y del dinero disponible, diferenciando los gastos e ingresos de las transferencias y conversiones entre activos propios.
 
-La aplicación busca ofrecer una visión completa sobre gastos regulares mediante indicadores, resumenes regulares, permitiendo registrar ingresos, gastos transferencias de dinero entre diferentes cuentas desde una interfaz web intuitiva.
-
-El sistema permitirá diferenciar entre el dinero disponible para utilizar y el dinero destinado al ahorro.
+El sistema permitirá administrar cuentas en distintas monedas, organizar operaciones mediante categorías y consultar información financiera a través de indicadores y estadísticas.
 
 ### Dinero disponible
 
@@ -50,10 +49,20 @@ El sistema permitirá:
 Las conversiones entre pesos y dólares no serán consideradas ingresos ni gastos, ya que representan una transformación entre activos propios.
 
 ---
+## 🧠 Funcionalidades
 
-## 🧠 Funcionalidades Planificadas
+### Implementadas
 
-- Gestión de cuentas.
+- Creación de cuentas en ARS y USD.
+- Consulta y listado de cuentas registradas.
+- Edición del nombre de las cuentas.
+- Validación de datos al crear y editar cuentas.
+- Desactivación lógica de cuentas.
+- Confirmación antes de desactivar una cuenta.
+- Persistencia de información mediante SQLite.
+
+### Planificadas
+
 - Registro de ingresos.
 - Registro de gastos.
 - Transferencias entre cuentas.
@@ -66,6 +75,7 @@ Las conversiones entre pesos y dólares no serán consideradas ingresos ni gasto
 - Dashboard financiero.
 - Estadísticas mensuales y anuales.
 - Visualización de gastos por categoría.
+- Ajustes de saldo para registrar rendimientos, comisiones y movimientos omitidos.
 
 ### Tipos de Operaciones
 
@@ -82,36 +92,79 @@ El sistema deberá soportar inicialmente los siguientes tipos de operaciones:
 
 ### Ejemplo de cuentas
 
-| Nombre       | Moneda | Propósito  |
-| ------------ | ------ | ---------- |
-| Mercado Pago | ARS    | Disponible |
-| Efectivo     | ARS    | Disponible |
-| Ahorro       | USD    | Ahorro     |
-
+| Nombre       | Moneda |  Saldo |
+| ------------ | ------ |   $    |
+| Mercado Pago | ARS    |   $    |
+| Efectivo     | ARS    |   $    |
+| Ahorro       | USD    |   $    |
+ 
 ---
 
-## 🏗️ Arquitectura Inicial
+## 🏗️ Arquitectura del Proyecto
 
-El proyecto comenzará desarrollando la lógica principal en Python mientras se desarrollará una interfaz web utilizando Flask, HTML y CSS.
+La aplicación utiliza Python como lenguaje principal, Flask para gestionar la aplicación web y SQLite para almacenar la información.
 
-Posteriormente se incorporará una base de datos SQLite utilizando SQL para persistir la información.
+Se busca mantener una arquitectura modular que permita ampliar las funcionalidades sin concentrar toda la lógica en un único archivo.
 
 
-La evolución prevista será:
+### Estructura actual
 
 ```
-Lógica en Python
-       ↓
-Aplicación Flask
-       ↓
-Interfaz web
-       ↓
-Base de datos SQLite + SQL
-       ↓
-Persistencia de datos
-       ↓
-Dashboard y estadísticas
+Finanzas - Personales/
+│
+├── models/
+│   └── cuenta.py
+│
+├── routes/
+│   ├── __init__.py
+│   ├── inicio_routes.py
+│   └── cuenta_routes.py
+│
+├── services/
+│   └── cuenta_service.py
+│
+├── utils/
+│   └── validaciones.py
+│
+├── static/
+│   └── css/
+│       └── style.css
+│
+├── templates/
+│   ├── base.html
+│   ├── inicio.html
+│   ├── cuentas/
+│   │   └── index.html
+│   ├── operaciones/
+│   │   └── index.html
+│   └── categorias/
+│       └── index.html
+│
+├── app.py
+├── database.py
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
+
+### Responsabilidades principales
+
+models: representa las entidades del sistema.
+
+routes: gestiona las solicitudes HTTP y conecta la interfaz con los servicios.
+
+services: contiene la lógica de negocio y las operaciones sobre la base de datos.
+
+utils: reúne funciones reutilizables, como las validaciones.
+
+templates: contiene las vistas HTML renderizadas mediante Jinja2.
+
+static: almacena los recursos estáticos, como CSS.
+
+database.py: administra la conexión y la creación de las tablas de la base de datos.
+
+app.py: inicializa Flask y registra los Blueprints.
+
 
 ---
 
@@ -126,8 +179,9 @@ Actualmente se planea utilizar:
 - Jinja2
 - HTML
 - JavaScript
-- JSON
 - CSS
+- Git
+- GitHub      
 
 Las tecnologías y herramientas podrán evolucionar a medida que avance el proyecto.
 
@@ -150,7 +204,11 @@ El proyecto utilizará los siguientes tipos de commits:
 
 🚧 En desarrollo
 
-Actualmente el proyecto se encuentra en desarrollo del núcleo financiero en Python y haciendo pruebas en un entorno web a medida que se avanza en el proyecto.
+Actualmente el proyecto se encuentra implementada la estructura inicial de la aplicación web, la conexión con SQLite y el módulo de gestión de cuentas.
+
+El siguiente objetivo es desarrollar el módulo de operaciones, incorporando la lógica necesaria para registrar ingresos, gastos, transferencias y conversiones entre monedas.
+
+El proyecto evolucionará progresivamente hacia una plataforma integral de gestión financiera personal.
 
 ---
 
