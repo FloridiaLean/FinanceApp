@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Operaciones</h1>
+        <p>Administrá y consultá tus operaciones financieras.</p>
+    </div>
+</div>
+
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+        {% for categoria, mensaje in mensajes %}
+            <div class="mensaje {{ categoria }}">
+                {{ mensaje }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<hr>
+
+<h2>Saldos actuales</h2>
+
+{% if saldos %}
+    <div class="saldos-container">
+        {% for item in saldos %}
+            <div class="saldo-card">
+                <h3>{{ item.cuenta.nombre }}</h3>
+                <p>{{ "%.2f"|format(item.saldo) }} {{ item.cuenta.moneda }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No hay cuentas disponibles.</p>
+{% endif %}
+
+<hr>
+
+<br>
+
+<h2>Registrar operación</h2>
+
+<form method="POST" action="{{ url_for('operaciones.operaciones') }}">
+    
+    <label>Fecha</label>
+    <input type="date" name="fecha" required>
+    
+    <br><br>
+    
+    <label>Tipo de operación</label>
+    <select name="tipo" required>
+        <option value="ingreso">Ingreso</option>
+        <option value="gasto">Gasto</option>
+        <option value="transferencia">Transferencia</option>
+        <option value="conversion">Conversión</option>
+    </select>
+    
+    <br><br>
+    
+    <label>Descripción</label>
+    <input type="text" name="descripcion" required>
+    
+    <br><br>
+    
+    <label>Monto de origen</label>
+    <input type="number" step="any" name="monto" required>
+    
+    <br><br>
+    
+    <label>Cuenta del movimiento</label>
+    <select name="cuenta_id" required>
+        {% for cuenta in cuentas %}
+            <option value="{{ cuenta.id }}">
+                {{ cuenta.nombre }} ({{ cuenta.moneda }})
+            </option>
+        {% endfor %}
+    </select>
+    
+    <br><br>
+    
+    <label>Monto de destino (solo conversiones)</label>
+    <input type="number" step="any" name="monto_destino">
+    
+    <br><br>
+    
+    <label>Cuenta de destino (transferencias y conversiones)</label>
+    <select name="cuenta_destino_id">
+        {% for cuenta in cuentas %}
+            <option value="{{ cuenta.id }}">
+                {{ cuenta.nombre }} ({{ cuenta.moneda }})
+            </option>
+        {% endfor %}
+    </select>
+    
+    <br><br>
+    
+    <button type="submit">Registrar operación</button>
+
+</form>
+
+<hr>
+
+<h2>Filtrar operaciones</h2>
+
+<form method="GET" action="{{ url_for('operaciones.operaciones') }}">
+    
+    <label>Tipo de operación</label>
+    <select name="tipo">
+        <option value="">Todas</option>
+        <option value="ingreso">Ingreso</option>
+        <option value="gasto">Gasto</option>
+        <option value="transferencia">Transferencia</option>
+        <option value="conversion">Conversión</option>
+    </select>
+    
+    <br><br>
+    
+    <label>Cuenta</label>
+    <select name="cuenta_id">
+        <option value="">Todas las cuentas</option>
+        {% for cuenta in cuentas %}
+            <option value="{{ cuenta.id }}">{{ cuenta.nombre }} ({{ cuenta.moneda }})</option>
+        {% endfor %}
+    </select>
+    
+    <br><br>
+    
+    <label>Fecha desde</label>
+    <input type="date" name="fecha_inicio">
+    
+    <br><br>
+    
+    <label>Fecha hasta</label>
+    <input type="date" name="fecha_fin">
+    
+    <br><br>
+    
+    <button type="submit">Aplicar filtros</button>
+    <a href="{{ url_for('operaciones.operaciones') }}">Limpiar filtros</a>
+</form>
+
+<hr>
+
+<h2>Historial de operaciones</h2>
+
+{% if operaciones %}
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Descripción</th>
+            <th>Monto origen</th>
+            <th>Cuenta origen</th>
+            <th>Monto destino</th>
+            <th>Cuenta destino</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for operacion in operaciones %}
+        <tr>
+            <td>{{ operacion.fecha }}</td>
+            <td>{{ operacion.tipo }}</td>
+            <td>{{ operacion.descripcion }}</td>
+            <td>{{ operacion.monto_origen if operacion.monto_origen is not none else "-" }}</td>
+            <td>{{ operacion.nombre_origen if operacion.nombre_origen is not none else "-" }}</td>
+            <td>{{ operacion.monto_destino if operacion.monto_destino is not none else "-" }}</td>
+            <td>{{ operacion.nombre_destino if operacion.nombre_destino is not none else "-" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+
+<p>Todavía no hay operaciones registradas.</p>
+
+{% endif %}
+
+{% endblock %}

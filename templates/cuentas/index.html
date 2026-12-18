@@ -65,35 +65,38 @@
         <h2>Mis cuentas</h2>
         <span>{{ cuentas|length }} cuentas registradas</span>
     </div>
-    {% if cuentas %}
+    {% if saldos %}
         <div class="cuentas-grid">
-            {% for cuenta in cuentas %}
-                <div class="card cuenta-card">
-                    <div class="cuenta-header">
-                        <h3>{{ cuenta.nombre }}</h3>
-                        <span>{{ cuenta.moneda }}</span>
-                    </div>
-                    <p>Saldo inicial</p>
-                    <h2>{{ "%.2f"|format(cuenta.saldo_inicial) }} {{ cuenta.moneda }}</h2>
-                    <details>
-                        <summary>Editar nombre</summary>
-                        <form
-                            method="POST" action="{{ url_for('cuentas.editar_nombre_cuenta', cuenta_id=cuenta.id) }}">
-                            <label for="nombre-{{ cuenta.id }}">Nuevo nombre</label>
-                            <input
-                                type="text"
-                                id="nombre-{{ cuenta.id }}"
-                                name="nombre"
-                                value="{{ cuenta.nombre }}"
-                                required>
-                            <button type="submit">Guardar cambios</button>
-                        </form>
-                    </details>
-                        <form
-                                method="POST" action="{{ url_for('cuentas.eliminar_cuenta_cuenta', cuenta_id=cuenta.id) }}"
-                                onsubmit="return confirm('¿Estás seguro de que querés eliminar esta cuenta?');">
-                                <button type="submit">Eliminar cuenta</button>
-                        </form>
+            {% for item in saldos %}
+                {% set cuenta = item.cuenta %}
+                    <div class="card cuenta-card">
+                        <div class="cuenta-header">
+                            <h3>{{ cuenta.nombre }}</h3>
+                            <span>{{ cuenta.moneda }}</span>
+                        </div>
+                        <p>Saldo inicial</p>
+                        <h2>{{ "%.2f"|format(cuenta.saldo_inicial) }} {{ cuenta.moneda }}</h2>
+                        <p>Saldo actual</p>
+                        <h2>{{ "%.2f"|format(item.saldo) }} {{ item.cuenta.moneda }}</h2>
+                        <details>
+                            <summary>Editar nombre</summary>
+                            <form
+                                method="POST" action="{{ url_for('cuentas.editar_nombre_cuenta', cuenta_id=cuenta.id) }}">
+                                <label for="nombre-{{ cuenta.id }}">Nuevo nombre</label>
+                                <input
+                                    type="text"
+                                    id="nombre-{{ cuenta.id }}"
+                                    name="nombre"
+                                    value="{{ cuenta.nombre }}"
+                                    required>
+                                <button type="submit">Guardar cambios</button>
+                            </form>
+                        </details>
+                            <form
+                                    method="POST" action="{{ url_for('cuentas.eliminar_cuenta_cuenta', cuenta_id=cuenta.id) }}"
+                                    onsubmit="return confirm('¿Estás seguro de que querés eliminar esta cuenta?');">
+                                    <button type="submit">Eliminar cuenta</button>
+                            </form>
                 </div>
             {% endfor %}
         </div>

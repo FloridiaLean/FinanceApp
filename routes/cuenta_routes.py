@@ -12,7 +12,9 @@ from services.cuenta_service import (
     obtener_cuentas,
     eliminar_cuenta as eliminar_cuenta_service,
     obtener_cuenta_por_id,
-    editar_cuenta
+    editar_cuenta,
+    obtener_saldo_actual,
+    obtener_cuentas_con_saldos
 )
 
 cuenta_bp = Blueprint("cuentas",__name__)
@@ -37,8 +39,9 @@ def cuenta():
             return redirect(url_for("cuentas.cuenta"))
     
     cuentas = obtener_cuentas()
-    
-    return render_template("cuentas/index.html", cuentas=cuentas)
+    saldos = obtener_cuentas_con_saldos()
+        
+    return render_template("cuentas/index.html", cuentas=cuentas,saldos=saldos)
 
 @cuenta_bp.route("/cuentas/editar/<int:cuenta_id>", methods=["POST"])
 def editar_nombre_cuenta(cuenta_id):
